@@ -1,0 +1,51 @@
+partdown 3
+part "Lid" {
+  use case = part("case.part")
+  material "PETG"
+  color "#ece9e1"
+  made by print(walls: 4, infill: 100)
+  or made by print(walls: 4, infill: 100), material "ASA"
+  // rough: measure your board first. The rails leave 0.4 mm on each side of it
+  param board_l = 30 mm in 20..34 mm "Sensor board length"
+  param board_w = 22 mm in 15..26 mm "Sensor board width"
+  let room = case.room
+  let width = room + 2.6 mm
+  let mid_y = 41.2 mm + room / 2
+  // The coil's end stays 2 mm from the end posts, as far from the radio as the case allows
+  let mid_x = -32 mm + board_l / 2
+  // Covers the electronics bay, level with the pack's face
+  sketch plan on xy(21.6 mm) { outline = rect(82.8 mm, width, center: [0, 40.6 mm + width / 2]) }
+  plate = extrude(plan, 2 mm)
+  far_corners = fillet(edges(plate.back, plate.left + plate.right), 5 mm)
+  soft = chamfer(edges(plate.top, plate.sides + far_corners), 0.6 mm)
+  screws = hole(plate.top, at: [[-36.2 mm, 44.4 mm], [36.2 mm, 44.4 mm], [-36.2 mm, 38 mm + room], [36.2 mm, 38 mm + room]], d: 2.8 mm, countersink_d: 5 mm)
+  // Rails that keep the sensor board in its place while the glue and the tape hold it
+  sketch rails_plan on xy(21.6 mm) {
+    coil_end = rect(1.2 mm, 13 mm, center: [mid_x - board_l / 2 - 1 mm, mid_y])
+    plug_end = rect(1.2 mm, 13 mm, center: [mid_x + board_l / 2 + 1 mm, mid_y])
+    lower = rect(14 mm, 1.2 mm, center: [mid_x, mid_y - board_w / 2 - 1 mm])
+    upper = rect(14 mm, 1.2 mm, center: [mid_x, mid_y + board_w / 2 + 1 mm])
+  }
+  rails = extrude(rails_plan, 2.4 mm, down: true)
+  // Ribs along both long sides, inside the walls, so that a push on the lid does not bend it much
+  sketch ribs_plan on xy(21.6 mm) {
+    far = rect(64 mm, 1.8 mm, center: [0, 40 mm + room - 0.4 mm])
+    near = rect(64 mm, 1.8 mm, center: [0, 42.8 mm])
+  }
+  ribs = extrude(ribs_plan, 4 mm, down: true)
+  // Thicker under the engraved bolt, with a cross rib between the sensor's plug and the radio
+  sketch pad_plan on xy(21.6 mm) { pad = rect(11 mm, 26.4 mm, center: [5 mm, 41.2 mm + room / 2]) }
+  pad = extrude(pad_plan, 1.2 mm, down: true)
+  sketch cross_plan on xy(21.6 mm) { cross = rect(1.8 mm, 26.4 mm, center: [9.6 mm, 41.2 mm + room / 2]) }
+  cross_rib = extrude(cross_plan, 4 mm, down: true)
+  // Bolt of lightning. It stands upright when the case hangs the right way round, with the coil level
+  sketch bolt_plan on xy(23.6 mm) {
+    bolt = polygon([[10 mm, mid_y - 2 mm], [-1 mm, mid_y + 5 mm], [-1 mm, mid_y + 0.5 mm], [-10 mm, mid_y + 2 mm], [1.5 mm, mid_y - 5 mm], [1.5 mm, mid_y - 0.5 mm]])
+  }
+  bolt = cut(bolt_plan, depth: 0.5 mm)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame board_seat = place(origin: [mid_x, mid_y, 21.6 mm], z: [0, 0, 1])
+  // Prints with its outer face down, so nothing needs supports
+  frame print_bed = place(plate.top, at: [0, 50 mm])
+}

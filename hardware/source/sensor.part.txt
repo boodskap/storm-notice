@@ -1,0 +1,24 @@
+partdown 3
+part "Lightning sensor board" {
+  bought
+  designation "DFRobot SEN0290 lightning sensor, AS3935 with MA5532-AE coil, 30 x 22 mm"
+  mass 10 g
+  color "#23272b"
+  // rough: 30 x 22 mm is the seller's stated size; the places of coil, plug and holes are read from the seller's photo
+  let long = 30 mm
+  let wide = 22 mm
+  // The back is at z = 0 and sticks to the lid. The parts face -z, into the case
+  sketch plan on xy(-1.6 mm) { outline = rect(long, wide, corner: 2 mm) - repeat(circle(d: 3.1 mm), at: [[-9 mm, -7.5 mm], [-9 mm, 7.5 mm]]) }
+  board = extrude(plan, 1.6 mm)
+  // Coil that hears the lightning, across the short side
+  sketch coil_plan on xy(-4.2 mm) { coil = rect(3.5 mm, 11.7 mm, center: [-13 mm, 0]) }
+  coil = extrude(coil_plan, 2.6 mm)
+  // Socket for the cable. Its plug goes in from +x
+  sketch plug_plan on xy(-7.4 mm) { socket = rect(8 mm, 12 mm, center: [11 mm, 2 mm]) }
+  socket = extrude(plug_plan, 5.8 mm)
+  sketch chip_plan on xy(-2.5 mm) { chip = rect(4 mm, 4 mm, center: [-1 mm, 0]) }
+  chip = extrude(chip_plan, 0.9 mm)
+  color coil.bottom + coil.sides "#e9e6df"
+  color socket.bottom + socket.sides "#e8e0c8"
+  frame back = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "Foam tape" {
+  bought
+  designation "Double-sided foam tape, 1 mm thick, 20 x 16 mm"
+  material "Foam" (density: 60 kg/m3)
+  color "#d8d2c4"
+  sketch plan on xy(-1 mm) { outline = rect(20 mm, 16 mm) }
+  tape = extrude(plan, 1 mm)
+  frame face = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame under = place(origin: [0, 0, -1 mm], z: [0, 0, 1])
+}

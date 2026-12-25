@@ -1,0 +1,36 @@
+{
+ "model": "model.json",
+ "out": "../../docs/images",
+ "looks": {"case": "white", "lid": "white", "pack": "blue", "cover": "teal", "cell": "lipo", "charger": "board", "radio": "xiao_radio", "sensor": "pcb", "foam": "cream"},
+ "cutaway": {
+  "cut": ["lid", "pack"],
+  "plane": {"axis": "x", "at": 27, "remove": "-"},
+  "turn": {"y": -90, "z": 90},
+  "view": [0.45, -1, 0.3],
+  "scene": [{"name": "wall", "box": [112, 124, 10], "at": [0, 36, -5.1], "look": "wall"}],
+  "labels": {
+   "lid": ["Lid, cut open", "holds the sensor board", "l"],
+   "radio": ["XIAO + LoRa radio", "far from the coil", "l"],
+   "sensor": ["Lightning sensor", "coil at the bottom", "l"],
+   "case": ["Case", "stays on the wall"],
+   "pack": ["Battery pack, cut open", "snaps out to charge", "r"],
+   "cell": ["LiPo battery", "1800 mAh", "r"],
+   "charger": ["Charger board", "USB-C", "r"],
+   "wall": ["Inside wall", "away from motors", "l"]
+  }
+ },
+ "exploded": {
+  "rows": ["lid", "foam", "sensor", "pack", ["cell", "charger"], "cover", "radio", "case"],
+  "labels": {
+   "lid": ["Lid", "printed, holds the sensor"],
+   "foam": ["Foam tape", "holds the sensor board"],
+   "sensor": ["Lightning sensor", "DFRobot SEN0290"],
+   "radio": ["XIAO nRF52840 + LoRa", "Wio-SX1262, 865 MHz"],
+   "pack": ["Battery pack shell", "printed, with latch"],
+   "cell": ["LiPo battery", "103450, 1800 mAh, protected"],
+   "charger": ["Charger board", "TP4056, USB-C"],
+   "cover": ["Pack cover", "printed"],
+   "case": ["Case", "printed, stays on the wall"]
+  }
+ }
+}
