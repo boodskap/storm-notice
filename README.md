@@ -270,6 +270,12 @@ A second pack avoids the gap. The receiver says when the battery is low. It cann
 - **Privacy on the radio.** Readings to the home receiver are signed, so they cannot be forged without your key, but they are not encrypted. LoRaWAN encrypts them.
 - **Radio rules.** The home link uses 865.4 MHz, in India's licence-exempt 865 to 868 MHz band. Other countries have other rules.
 
+## Packaging
+
+![The open box from above, with the storm notice and its parts in their thermocol pockets](docs/images/packaging_open.png)
+
+A snug cardboard box, 160 x 135 x 75 mm inside, with pockets cut from flat thermocol (EPS) sheets. [`packaging`](packaging) has the cutting files, full-size paper patterns and a packing guide, with notes on sending the battery. It is a design: nothing has been cut or drop-tested yet.
+
 ## To make this a product
 
 What is **untested**: everything on real hardware. That is the sensor's answers, its hearing in a home and in this case, the noise plan, the share of storms missed and of false notices, the circuit board, the fit of the printed parts, the latch and the contacts, the radio's range, and the battery life. The first thing to try is whether the chip keeps working well when it is switched off and on around each radio report, because it may forget its storm estimate then.
@@ -303,6 +309,7 @@ What to **improve**:
 | [`hardware`](hardware) | STL, 3MF and STEP files, and the source of the 3D model with its strength tests in `source`. The circuit board for KiCad 9 is in `pcb` |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
+| [`packaging`](packaging) | Cardboard box and thermocol insert: cutting files, paper patterns and the packing guide |
 
 ## License
 
