@@ -1,0 +1,9 @@
+Comment,Designator,Footprint,Manufacturer part or type,Description,Qty,LCSC part (choose and check),Fitted by
+10uF,"C1,C3",C_0805_2012Metric,10uF X5R 10 V 0805,"Ceramic capacitor 10uF, X5R 10 V, 0805",2,,board maker or by hand
+100nF,"C2,C4",C_0805_2012Metric,100nF X7R 16 V 0805,"Ceramic capacitor 100nF, X7R 16 V, 0805",2,,board maker or by hand
+BATTERY,J1,JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical,B2B-PH-K-S,"JST PH socket, 2 pins, upright",1,,by hand
+LIGHTNING,J2,JST_XH_B5B-XH-A_1x05_P2.50mm_Vertical,B5B-XH-A,"JST XH socket, 5 pins, upright",1,,by hand
+AO3401A,Q1,SOT-23,AO3401A,"P-channel MOSFET, SOT-23",1,,board maker or by hand
+100k,R1,R_0805_2012Metric,100k 1% 0805,"Resistor 100k, 0805",1,,board maker or by hand
+XIAO nRF52840,U1,XIAO_nRF52840_Pins,Seeed 102010710 (kit),"XIAO of the kit, with its pins",1,,by hand
+Wio-SX1262 (kit),U2,Wio-SX1262_FaceDown,"Two 1x7 pin headers, 2.54 mm","LoRa board of the kit, face down on two 1x7 pin headers",1,,by hand

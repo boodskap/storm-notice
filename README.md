@@ -44,7 +44,7 @@ The pictures are drawn from the 3D model. Small details on the bought boards are
 
 ## Parts and cost
 
-About **₹4,280** before delivery. Prices were listed by Indian shops in December 2026, and those marked "est." are our estimates. Check them before you buy. The home receiver is separate and costs about ₹3,100. One receiver serves all your sensors.
+About **₹4,300** before delivery. Prices were listed by Indian shops in December 2026, and those marked "est." are our estimates. Check them before you buy. The home receiver is separate and costs about ₹3,100. One receiver serves all your sensors.
 
 | Part | About ₹ |
 |---|---|
@@ -54,7 +54,8 @@ About **₹4,280** before delivery. Prices were listed by Indian shops in Decemb
 | TP4056 charger board, USB-C, with protection: B+, B−, OUT+ and OUT− pads ([Robocraze](https://robocraze.com/products/tp4056-battery-charger-c-type-module-with-protection-1)) | 18 |
 | Magnetic spring contact pair, 2-pin ([Probots](https://probots.co.in/2p-magnetic-spring-loaded-pogo-pin-male-female-connector-socket-2-54-mm-pitch-dip.html)) | 149 |
 | M2.5 × 8 mm screws: 3 pan head, 4 countersunk | 30 (est.) |
-| About 65 g of PETG or ASA filament | 75 (est.) |
+| About 66 g of PETG or ASA filament | 75 (est.) |
+| For the wall: 2 pan head screws of 4 mm and 2 countersunk screws of 3.5 mm, stainless, with plugs | 20 (est.) |
 | Wire, heat-shrink tube, mounting tape, 1 mm double-sided foam tape, epoxy | 150 (est.) |
 
 **Other sensor boards.** The chip is in production, and other boards carry it too, such as SparkFun's and the cheaper CJMCU-3935. They need other rails in the lid (`board_l` and `board_w` in [`lid.part.txt`](hardware/source/lid.part.txt)), and their pins and I2C address can differ. The program expects address 0x03.
@@ -73,9 +74,6 @@ None of this makes it certain. How well it works in a real home is not known yet
 
 ## Printing
 
-> [!CAUTION]
-> **Do not print the case and the battery pack yet.** The screw holes for the pack's cover are too shallow in these files. A corrected version is on its way, and this note goes when it is here. The lid can be printed for a first fitting of the sensor board.
-
 > [!TIP]
 > Measure the spring contacts, the charger board, the battery cell and the sensor board before you print. Their sellers do not state every size. If yours differ, change `contact_l` and `contact_w` in [`case.part.txt`](hardware/source/case.part.txt), `board_l` in [`pack.part.txt`](hardware/source/pack.part.txt), or `board_l` and `board_w` in [`lid.part.txt`](hardware/source/lid.part.txt). The pack is made for a cell of 50 × 34 × 10 mm and leaves about 2 mm above it, because these cells vary and swell a little with age. Do not press in a larger one.
 
@@ -93,10 +91,11 @@ Use PETG or ASA with 4 walls and 0.2 mm layers. Nothing needs supports, and the 
 | Load | Times the strength needed |
 |---|---|
 | Lid, pressed with a thumb at 50 N (5 kg) | 2.2 |
-| Case on its two screws, pulled down at 40 N (4 kg) | 2.8 |
-| Case on its two screws, with its own weight (2.5 N) for 10 years | 8.7 |
+| Case on its four wall screws, pushed down at 100 N (10 kg) | 2.3 |
+| Case on its four wall screws, pulled off the wall by the lid at 20 N (2 kg) | 8.1 |
+| Case on its four wall screws, with its own weight (2.5 N) for 10 years | 17 |
 
-A poor print can break at these thumb and pull loads. A hard 100 N pull came out at only 1.1, so do not hang anything on it. The wall screws, their plugs, mounting tape and falls were not simulated.
+A poor print can break at the thumb load and at the 100 N push, so do not hang anything on it. The pack and its latch are shared with our other indoor products, and were simulated there: 20 N on the latch and its parts came out between 2.3 and 2.9. The wall screws, their plugs and falls were not simulated. **Print one pack first and try the latch,** because its release was calculated and not tried.
 
 ## Wiring
 
@@ -125,6 +124,36 @@ The radio board has a 10 kΩ resistor from D0 to 3V3 and a small button from D0 
 2. Join the two boards. With no battery and no USB, measure between D0 on the XIAO and 3V3. The meter must **not** show about 10 kΩ. If it does, the pin still touches the radio board.
 3. Only then solder the sensor's C wire to D0 on the XIAO itself.
 
+## Circuit board
+
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
+The board replaces the wiring above. The radio boards and the sensor board are the same bought ones, and the program does not change. Our cost list is for the hand-wired unit and leaves the board out.
+
+> [!IMPORTANT]
+> This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
+
+- **It stops 10 mm short of the sensor's coil,** seen from the front, because copper under the coil would weaken its hearing. By how much our distance helps has not been measured.
+- **Two things that the wired version does not have:** a transistor that keeps a battery with swapped wires away from the XIAO, and capacitors that calm the supply of the sensor and the radio.
+- **D0 needs no cut here.** The board does not join it to the radio board. Never plug the radio board straight onto the XIAO when you use this board.
+- **The PWR light still has to come off** the sensor board.
+
+**Order it** with 2 layers, 1.6 mm thick, with a lead-free finish. Send [`storm_notice_gerbers.zip`](hardware/pcb/fabrication/storm_notice_gerbers.zip). The [parts list](hardware/pcb/fabrication/storm_notice_parts_list.csv) and the [placement file](hardware/pcb/fabrication/storm_notice_placement.csv) are for a maker who also fits the small parts. Choose the shop's part numbers yourself, and check each part's direction in the maker's preview. There is also a [schematic](hardware/pcb/fabrication/storm_notice_schematic.pdf) and an [assembly drawing](hardware/pcb/fabrication/storm_notice_assembly_drawing.pdf).
+
+**Build it** in this order:
+
+1. Solder the small parts, and then the two sockets.
+2. Solder a short stiff wire to each BAT pad under the XIAO, standing straight down. Put the XIAO on with these wires through the two inner holes, plus to plus and minus to minus. Check that they touch nothing else, solder the 14 pins and then the two wires, and cut them short.
+3. Solder two rows of 7 pins for the radio board. Plug it on **face down, with its button at the end marked BUTTON.** The other way round puts the supply on the wrong pins. Fit the antenna.
+4. Check with a meter that BAT+ and GND, 3V3 and GND, and 5V and GND are not joined.
+5. Make the sensor's cable: +, −, C, D and IRQ of the sensor board go to the names beside the 5-pin plug LIGHTNING. The 2-pin plug BATTERY takes the wires from the case's contacts. It has another size, so the two cannot be swapped.
+6. Power it from USB first, without the battery, and load the program. Then take USB off, check the battery's plus and minus with a meter, and plug it in.
+7. Put in the wall screw at the latch end before the board, because the board covers its edge. Cut the pins under the board to 2 mm or less. Then fix the board on its three posts with **M2 × 5 mm screws. Longer ones come through the floor.**
+
+The parts of the board fit the case in the 3D model. The height of the radio board's sockets (8.5 mm), the thickness of both radio boards (1.2 mm) and the size of the sensor's plugs are our estimates. Measure a kit before you order.
+
 ## Loading the firmware
 
 The program loads from the Arduino IDE over USB-C. **Fit the antenna before you power the radio.**
@@ -141,23 +170,23 @@ A green light on the XIAO blinks once when it starts. Five red blinks mean that 
 
 ## Putting it together
 
-First [cut pin D0](#cut-pin-d0-before-you-join-the-two-boards), load the firmware and try everything on the table.
+For the hand-wired unit, first [cut pin D0](#cut-pin-d0-before-you-join-the-two-boards). With the [circuit board](#circuit-board), follow its own list in place of steps 4 and 5. Either way, load the firmware and try everything on the table.
 
 1. Take the PWR light off the sensor board, and solder a wire to its IRQ pad. The other four wires go through its white plug.
 2. Stick a 20 × 16 mm piece of 1 mm foam tape between the rails in the lid, and press the back of the sensor board onto it. **The end with the coil points away from the radio,** to the lower tip of the engraved bolt. The parts of the board face into the case.
 3. Glue the spring half of the contacts into the case's tower, with its wires led out through the opening.
 4. Solder everything as in the wiring diagram, and insulate every joint.
-5. Stick in the radio at the latch end, with the antenna flat along the outer wall near it, away from the coil.
+5. Stick in the radio at the latch end, between the case's small posts and the wall screw, with the antenna flat along the outer wall near it, away from the coil.
 6. Wire the pack, and finish all other soldering before the cell goes in: cell red to B+, black to B−, OUT+ and OUT− to the flat half of the contacts. Keep the cell's bare wires apart all the time, and do not solder onto the cell itself. If you change the cell's plug, do one wire at a time. No screw or wire end may touch the cell.
 7. **Before you glue the pack's contacts, check with a meter that plus meets plus, and that the magnets attract.** Let this half find its place on the other one, and then glue it. Screw on the pack's cover, and screw on the lid without pinching a wire.
-8. Do the [check](#check-it) on the table. Then fix the case, put the pack's two tabs into the lower slots, and press the upper end in until it clicks.
+8. Do the [check](#check-it) on the table. Then take the lid off, fix the case with its four screws, and screw the lid on again. Put the pack's two tabs into the lower slots, and press the upper end in until it clicks. It then starts, and tunes the sensor's antenna in its final place.
 
 ## Where to put it
 
 - **Indoors, upright on a wall, with the pack's latch at the top and the bolt on the lid upright.** The coil then lies level. We expect that to hear best, though the chip's maker says that the direction should not matter. Flat on a shelf also keeps it level.
 - A few metres away from the fridge, the AC, fans, pumps, the inverter, LED drivers, chargers, the TV and phones, and not right over wiring in the wall. On an upper floor and near an outside wall is better.
 - Not on or behind metal, and not in a metal cupboard.
-- Fix it with two screws behind the battery pack, with heads under 5 mm high, or with strong mounting tape. Check for wires and pipes before you drill. Do not hang it over a bed or a cot.
+- Fix it with **all four screws**: two 4 mm pan head screws behind the battery pack, and two 3.5 mm countersunk screws in the ends of the other bay, under the lid. Take stainless steel, because the lower end screw sits close to the coil. Check for wires and pipes before you drill. Do not hang it over a bed or a cot.
 - Try the place first. With `TRIAL 1` it prints over USB what the sensor hears. A laptop on its own charger makes noise too, so unplug that charger.
 
 ## Check it
@@ -243,12 +272,12 @@ A second pack avoids the gap. The receiver says when the battery is low. It cann
 
 ## To make this a product
 
-What is **untested**: everything on real hardware. That is the sensor's answers, its hearing in a home and in this case, the noise plan, the share of storms missed and of false notices, the fit of the printed parts, the latch and the contacts, the radio's range, and the battery life. The first thing to try is whether the chip keeps working well when it is switched off and on around each radio report, because it may forget its storm estimate then.
+What is **untested**: everything on real hardware. That is the sensor's answers, its hearing in a home and in this case, the noise plan, the share of storms missed and of false notices, the circuit board, the fit of the printed parts, the latch and the contacts, the radio's range, and the battery life. The first thing to try is whether the chip keeps working well when it is switched off and on around each radio report, because it may forget its storm estimate then.
 
 What to **improve**:
 
 - Field tests through at least one monsoon season, against a professional lightning network, in several homes. Publish the share missed and the share of false notices.
-- One circuit board, with the coil laid out as the chip's maker advises, a clean supply of its own for the sensor, no PWR light, and each antenna tuned at the end of the line.
+- One circuit board with its own certified radio module and the sensor chip on it, with the coil laid out as the chip's maker advises, a clean supply of its own for the sensor, no PWR light, and each antenna tuned at the end of the line.
 - Add the weather service's own lightning warnings on the server, and show both. The local sensor should never overrule them.
 - A battery pack with keyed contacts that cannot be shorted by a coin, a charger with a temperature sensor and a slower current, and a real fuel gauge.
 - A key for each unit instead of one for all, encryption on the home link, and signed updates.
@@ -271,7 +300,7 @@ What to **improve**:
 |---|---|
 | [`firmware/storm_notice`](firmware/storm_notice) | The program. `storm_notice.ino`, `storm_logic.h` and `as3935.h` are about lightning. `sensor_node.h` and `sensor_link.h` are shared with other sensor products and come from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
 | [`lorawan`](lorawan) | Payload formatter for The Things Stack and ChirpStack |
-| [`hardware`](hardware) | STL, 3MF and STEP files, and the source of the 3D model with its strength tests in `source` |
+| [`hardware`](hardware) | STL, 3MF and STEP files, and the source of the 3D model with its strength tests in `source`. The circuit board for KiCad 9 is in `pcb` |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
 

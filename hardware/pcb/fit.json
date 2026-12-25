@@ -1,0 +1,10 @@
+{
+ "case": "../storm_notice.step",
+ "z": 4.5,
+ "ignore": ["Controller and LoRa radio"],
+ "add": [
+  {"name": "Sensor cable's plug on J2", "box": [6, 15.5, 2.8], "at": [-15.0, 56.2, 13.2]},
+  {"name": "Battery cable's plug on J1", "box": [6.5, 5, 2], "at": [-8.7, 45.2, 12.2]},
+  {"name": "Cable's plug in the sensor board", "box": [9, 11, 6], "at": [2.5, 58.2, 13.4]}
+ ]
+}

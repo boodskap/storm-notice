@@ -29,14 +29,14 @@ part "Lid" {
   rails = extrude(rails_plan, 2.4 mm, down: true)
   // Ribs along both long sides, inside the walls, so that a push on the lid does not bend it much
   sketch ribs_plan on xy(21.6 mm) {
-    far = rect(64 mm, 1.8 mm, center: [0, 40 mm + room - 0.4 mm])
+    far = rect(64 mm, 1.6 mm, center: [0, 40 mm + room - 0.2 mm])
     near = rect(64 mm, 1.8 mm, center: [0, 42.8 mm])
   }
   ribs = extrude(ribs_plan, 4 mm, down: true)
   // Thicker under the engraved bolt, with a cross rib between the sensor's plug and the radio
-  sketch pad_plan on xy(21.6 mm) { pad = rect(11 mm, 26.4 mm, center: [5 mm, 41.2 mm + room / 2]) }
+  sketch pad_plan on xy(21.6 mm) { pad = rect(9.4 mm, 26.4 mm, center: [4.2 mm, 41.2 mm + room / 2]) }
   pad = extrude(pad_plan, 1.2 mm, down: true)
-  sketch cross_plan on xy(21.6 mm) { cross = rect(1.8 mm, 26.4 mm, center: [9.6 mm, 41.2 mm + room / 2]) }
+  sketch cross_plan on xy(21.6 mm) { cross = rect(1.8 mm, 26.4 mm, center: [8 mm, 41.2 mm + room / 2]) }
   cross_rib = extrude(cross_plan, 4 mm, down: true)
   // Bolt of lightning. It stands upright when the case hangs the right way round, with the coil level
   sketch bolt_plan on xy(23.6 mm) {
