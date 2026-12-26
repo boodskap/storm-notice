@@ -11,6 +11,10 @@ A small battery sensor that you can print and build yourself. It listens for the
 
 The case is 75 mm wide, 84 mm tall and 24 mm deep.
 
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
 This is a proof of concept that a company can take and make fit for industry. The program compiles for the board and its logic is tested on a computer, but nothing has been printed, wired or run on real boards yet, and it has never heard a real storm. Have someone qualified check the design and the wiring before you use it. See [To make this a product](#to-make-this-a-product).
 
 ## What it does
@@ -128,9 +132,7 @@ The radio board has a 10 kΩ resistor from D0 to 3V3 and a small button from D0 
 
 ## Circuit board
 
-![Top and bottom of the circuit board](docs/images/pcb.png)
-
-![The board with the radio boards on it](docs/images/pcb_assembled.png)
+The pictures of the board are [at the top of this page](#storm-notice).
 
 The board replaces the wiring above. The radio boards and the sensor board are the same bought ones, and the program does not change. Our cost list is for the hand-wired unit and leaves the board out.
 
