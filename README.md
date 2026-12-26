@@ -139,6 +139,8 @@ The board replaces the wiring above. The radio boards and the sensor board are t
 > [!IMPORTANT]
 > This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
 
+**Try its shape on paper first.** Print the [paper template](hardware/pcb/fabrication/storm_notice_paper_template.pdf) on A4 at 100 % ("Actual size"), check its rulers, stick it on card, cut it out and lay it in the printed case. It shows the outline, the screw holes and the height, not the circuit.
+
 - **It stops 10 mm short of the sensor's coil,** seen from the front, because copper under the coil would weaken its hearing. By how much our distance helps has not been measured.
 - **Two things that the wired version does not have:** a transistor that keeps a battery with swapped wires away from the XIAO, and capacitors that calm the supply of the sensor and the radio.
 - **D0 needs no cut here.** The board does not join it to the radio board. Never plug the radio board straight onto the XIAO when you use this board.
